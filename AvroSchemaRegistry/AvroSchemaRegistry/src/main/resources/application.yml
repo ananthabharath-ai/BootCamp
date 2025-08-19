@@ -1,5 +1,5 @@
 topics:
-  name: avro-1
+  name: order.created
 
 server:
   port: 8083

@@ -6,27 +6,38 @@
 package com.avro.AvroSchemaRegistry.dto;
 
 import org.apache.avro.specific.SpecificData;
+import org.apache.avro.util.Utf8;
 import org.apache.avro.message.BinaryMessageEncoder;
 import org.apache.avro.message.BinaryMessageDecoder;
 import org.apache.avro.message.SchemaStore;
 
-@SuppressWarnings("all")
 @org.apache.avro.specific.AvroGenerated
 public class Employee extends org.apache.avro.specific.SpecificRecordBase implements org.apache.avro.specific.SpecificRecord {
   private static final long serialVersionUID = -7182543437099135215L;
-  public static final org.apache.avro.Schema SCHEMA$ = new org.apache.avro.Schema.Parser().parse("{\"type\":\"record\",\"name\":\"Employee\",\"namespace\":\"com.avro.AvroSchemaRegistry.dto\",\"fields\":[{\"name\":\"id\",\"type\":\"string\"},{\"name\":\"firstName\",\"type\":\"string\"},{\"name\":\"middleName\",\"type\":\"string\"},{\"name\":\"lastName\",\"type\":\"string\"},{\"name\":\"emailId\",\"type\":\"string\",\"default\":\"\"}]}");
+
+
+  public static final org.apache.avro.Schema SCHEMA$ = new org.apache.avro.Schema.Parser().parse("{\"type\":\"record\",\"name\":\"Employee\",\"namespace\":\"com.avro.AvroSchemaRegistry.dto\",\"fields\":[{\"name\":\"id\",\"type\":\"string\"},{\"name\":\"firstName\",\"type\":\"string\"},{\"name\":\"middleName\",\"type\":\"string\",\"default\":\"\"},{\"name\":\"lastName\",\"type\":\"string\"},{\"name\":\"emailId\",\"type\":\"string\",\"default\":\"\"}]}");
   public static org.apache.avro.Schema getClassSchema() { return SCHEMA$; }
 
-  private static SpecificData MODEL$ = new SpecificData();
+  private static final SpecificData MODEL$ = new SpecificData();
 
   private static final BinaryMessageEncoder<Employee> ENCODER =
-      new BinaryMessageEncoder<Employee>(MODEL$, SCHEMA$);
+      new BinaryMessageEncoder<>(MODEL$, SCHEMA$);
 
   private static final BinaryMessageDecoder<Employee> DECODER =
-      new BinaryMessageDecoder<Employee>(MODEL$, SCHEMA$);
+      new BinaryMessageDecoder<>(MODEL$, SCHEMA$);
+
+  /**
+   * Return the BinaryMessageEncoder instance used by this class.
+   * @return the message encoder used by this class
+   */
+  public static BinaryMessageEncoder<Employee> getEncoder() {
+    return ENCODER;
+  }
 
   /**
    * Return the BinaryMessageDecoder instance used by this class.
+   * @return the message decoder used by this class
    */
   public static BinaryMessageDecoder<Employee> getDecoder() {
     return DECODER;
@@ -35,27 +46,37 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
   /**
    * Create a new BinaryMessageDecoder instance for this class that uses the specified {@link SchemaStore}.
    * @param resolver a {@link SchemaStore} used to find schemas by fingerprint
+   * @return a BinaryMessageDecoder instance for this class backed by the given SchemaStore
    */
   public static BinaryMessageDecoder<Employee> createDecoder(SchemaStore resolver) {
-    return new BinaryMessageDecoder<Employee>(MODEL$, SCHEMA$, resolver);
+    return new BinaryMessageDecoder<>(MODEL$, SCHEMA$, resolver);
   }
 
-  /** Serializes this Employee to a ByteBuffer. */
+  /**
+   * Serializes this Employee to a ByteBuffer.
+   * @return a buffer holding the serialized data for this instance
+   * @throws java.io.IOException if this instance could not be serialized
+   */
   public java.nio.ByteBuffer toByteBuffer() throws java.io.IOException {
     return ENCODER.encode(this);
   }
 
-  /** Deserializes a Employee from a ByteBuffer. */
+  /**
+   * Deserializes a Employee from a ByteBuffer.
+   * @param b a byte buffer holding serialized data for an instance of this class
+   * @return a Employee instance decoded from the given buffer
+   * @throws java.io.IOException if the given bytes could not be deserialized into an instance of this class
+   */
   public static Employee fromByteBuffer(
       java.nio.ByteBuffer b) throws java.io.IOException {
     return DECODER.decode(b);
   }
 
-  @Deprecated public java.lang.CharSequence id;
-  @Deprecated public java.lang.CharSequence firstName;
-  @Deprecated public java.lang.CharSequence middleName;
-  @Deprecated public java.lang.CharSequence lastName;
-  @Deprecated public java.lang.CharSequence emailId;
+  private java.lang.CharSequence id;
+  private java.lang.CharSequence firstName;
+  private java.lang.CharSequence middleName;
+  private java.lang.CharSequence lastName;
+  private java.lang.CharSequence emailId;
 
   /**
    * Default constructor.  Note that this does not initialize fields
@@ -80,8 +101,14 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     this.emailId = emailId;
   }
 
+  @Override
+  public org.apache.avro.specific.SpecificData getSpecificData() { return MODEL$; }
+
+  @Override
   public org.apache.avro.Schema getSchema() { return SCHEMA$; }
+
   // Used by DatumWriter.  Applications should not call.
+  @Override
   public java.lang.Object get(int field$) {
     switch (field$) {
     case 0: return id;
@@ -89,11 +116,12 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     case 2: return middleName;
     case 3: return lastName;
     case 4: return emailId;
-    default: throw new org.apache.avro.AvroRuntimeException("Bad index");
+    default: throw new IndexOutOfBoundsException("Invalid index: " + field$);
     }
   }
 
   // Used by DatumReader.  Applications should not call.
+  @Override
   @SuppressWarnings(value="unchecked")
   public void put(int field$, java.lang.Object value$) {
     switch (field$) {
@@ -102,7 +130,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     case 2: middleName = (java.lang.CharSequence)value$; break;
     case 3: lastName = (java.lang.CharSequence)value$; break;
     case 4: emailId = (java.lang.CharSequence)value$; break;
-    default: throw new org.apache.avro.AvroRuntimeException("Bad index");
+    default: throw new IndexOutOfBoundsException("Invalid index: " + field$);
     }
   }
 
@@ -113,6 +141,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
   public java.lang.CharSequence getId() {
     return id;
   }
+
 
   /**
    * Sets the value of the 'id' field.
@@ -130,6 +159,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     return firstName;
   }
 
+
   /**
    * Sets the value of the 'firstName' field.
    * @param value the value to set.
@@ -145,6 +175,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
   public java.lang.CharSequence getMiddleName() {
     return middleName;
   }
+
 
   /**
    * Sets the value of the 'middleName' field.
@@ -162,6 +193,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     return lastName;
   }
 
+
   /**
    * Sets the value of the 'lastName' field.
    * @param value the value to set.
@@ -177,6 +209,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
   public java.lang.CharSequence getEmailId() {
     return emailId;
   }
+
 
   /**
    * Sets the value of the 'emailId' field.
@@ -200,7 +233,11 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
    * @return A new Employee RecordBuilder
    */
   public static com.avro.AvroSchemaRegistry.dto.Employee.Builder newBuilder(com.avro.AvroSchemaRegistry.dto.Employee.Builder other) {
-    return new com.avro.AvroSchemaRegistry.dto.Employee.Builder(other);
+    if (other == null) {
+      return new com.avro.AvroSchemaRegistry.dto.Employee.Builder();
+    } else {
+      return new com.avro.AvroSchemaRegistry.dto.Employee.Builder(other);
+    }
   }
 
   /**
@@ -209,12 +246,17 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
    * @return A new Employee RecordBuilder
    */
   public static com.avro.AvroSchemaRegistry.dto.Employee.Builder newBuilder(com.avro.AvroSchemaRegistry.dto.Employee other) {
-    return new com.avro.AvroSchemaRegistry.dto.Employee.Builder(other);
+    if (other == null) {
+      return new com.avro.AvroSchemaRegistry.dto.Employee.Builder();
+    } else {
+      return new com.avro.AvroSchemaRegistry.dto.Employee.Builder(other);
+    }
   }
 
   /**
    * RecordBuilder for Employee instances.
    */
+  @org.apache.avro.specific.AvroGenerated
   public static class Builder extends org.apache.avro.specific.SpecificRecordBuilderBase<Employee>
     implements org.apache.avro.data.RecordBuilder<Employee> {
 
@@ -226,7 +268,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
 
     /** Creates a new Builder */
     private Builder() {
-      super(SCHEMA$);
+      super(SCHEMA$, MODEL$);
     }
 
     /**
@@ -237,23 +279,23 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
       super(other);
       if (isValidValue(fields()[0], other.id)) {
         this.id = data().deepCopy(fields()[0].schema(), other.id);
-        fieldSetFlags()[0] = true;
+        fieldSetFlags()[0] = other.fieldSetFlags()[0];
       }
       if (isValidValue(fields()[1], other.firstName)) {
         this.firstName = data().deepCopy(fields()[1].schema(), other.firstName);
-        fieldSetFlags()[1] = true;
+        fieldSetFlags()[1] = other.fieldSetFlags()[1];
       }
       if (isValidValue(fields()[2], other.middleName)) {
         this.middleName = data().deepCopy(fields()[2].schema(), other.middleName);
-        fieldSetFlags()[2] = true;
+        fieldSetFlags()[2] = other.fieldSetFlags()[2];
       }
       if (isValidValue(fields()[3], other.lastName)) {
         this.lastName = data().deepCopy(fields()[3].schema(), other.lastName);
-        fieldSetFlags()[3] = true;
+        fieldSetFlags()[3] = other.fieldSetFlags()[3];
       }
       if (isValidValue(fields()[4], other.emailId)) {
         this.emailId = data().deepCopy(fields()[4].schema(), other.emailId);
-        fieldSetFlags()[4] = true;
+        fieldSetFlags()[4] = other.fieldSetFlags()[4];
       }
     }
 
@@ -262,7 +304,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
      * @param other The existing instance to copy.
      */
     private Builder(com.avro.AvroSchemaRegistry.dto.Employee other) {
-            super(SCHEMA$);
+      super(SCHEMA$, MODEL$);
       if (isValidValue(fields()[0], other.id)) {
         this.id = data().deepCopy(fields()[0].schema(), other.id);
         fieldSetFlags()[0] = true;
@@ -292,6 +334,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     public java.lang.CharSequence getId() {
       return id;
     }
+
 
     /**
       * Sets the value of the 'id' field.
@@ -332,6 +375,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
       return firstName;
     }
 
+
     /**
       * Sets the value of the 'firstName' field.
       * @param value The value of 'firstName'.
@@ -370,6 +414,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     public java.lang.CharSequence getMiddleName() {
       return middleName;
     }
+
 
     /**
       * Sets the value of the 'middleName' field.
@@ -410,6 +455,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
       return lastName;
     }
 
+
     /**
       * Sets the value of the 'lastName' field.
       * @param value The value of 'lastName'.
@@ -448,6 +494,7 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     public java.lang.CharSequence getEmailId() {
       return emailId;
     }
+
 
     /**
       * Sets the value of the 'emailId' field.
@@ -491,6 +538,8 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
         record.lastName = fieldSetFlags()[3] ? this.lastName : (java.lang.CharSequence) defaultValue(fields()[3]);
         record.emailId = fieldSetFlags()[4] ? this.emailId : (java.lang.CharSequence) defaultValue(fields()[4]);
         return record;
+      } catch (org.apache.avro.AvroMissingFieldException e) {
+        throw e;
       } catch (java.lang.Exception e) {
         throw new org.apache.avro.AvroRuntimeException(e);
       }
@@ -515,4 +564,75 @@ public class Employee extends org.apache.avro.specific.SpecificRecordBase implem
     READER$.read(this, SpecificData.getDecoder(in));
   }
 
+  @Override protected boolean hasCustomCoders() { return true; }
+
+  @Override public void customEncode(org.apache.avro.io.Encoder out)
+    throws java.io.IOException
+  {
+    out.writeString(this.id);
+
+    out.writeString(this.firstName);
+
+    out.writeString(this.middleName);
+
+    out.writeString(this.lastName);
+
+    out.writeString(this.emailId);
+
+  }
+
+  @Override public void customDecode(org.apache.avro.io.ResolvingDecoder in)
+    throws java.io.IOException
+  {
+    org.apache.avro.Schema.Field[] fieldOrder = in.readFieldOrderIfDiff();
+    if (fieldOrder == null) {
+      this.id = in.readString(this.id instanceof Utf8 ? (Utf8)this.id : null);
+
+      this.firstName = in.readString(this.firstName instanceof Utf8 ? (Utf8)this.firstName : null);
+
+      this.middleName = in.readString(this.middleName instanceof Utf8 ? (Utf8)this.middleName : null);
+
+      this.lastName = in.readString(this.lastName instanceof Utf8 ? (Utf8)this.lastName : null);
+
+      this.emailId = in.readString(this.emailId instanceof Utf8 ? (Utf8)this.emailId : null);
+
+    } else {
+      for (int i = 0; i < 5; i++) {
+        switch (fieldOrder[i].pos()) {
+        case 0:
+          this.id = in.readString(this.id instanceof Utf8 ? (Utf8)this.id : null);
+          break;
+
+        case 1:
+          this.firstName = in.readString(this.firstName instanceof Utf8 ? (Utf8)this.firstName : null);
+          break;
+
+        case 2:
+          this.middleName = in.readString(this.middleName instanceof Utf8 ? (Utf8)this.middleName : null);
+          break;
+
+        case 3:
+          this.lastName = in.readString(this.lastName instanceof Utf8 ? (Utf8)this.lastName : null);
+          break;
+
+        case 4:
+          this.emailId = in.readString(this.emailId instanceof Utf8 ? (Utf8)this.emailId : null);
+          break;
+
+        default:
+          throw new java.io.IOException("Corrupt ResolvingDecoder.");
+        }
+      }
+    }
+  }
 }
+
+
+
+
+
+
+
+
+
+
