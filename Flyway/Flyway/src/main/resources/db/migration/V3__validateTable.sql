@@ -1,0 +1,1 @@
+alter table Resgistration_users modify mobile varchar(11);
