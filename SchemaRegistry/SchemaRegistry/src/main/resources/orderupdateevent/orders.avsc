@@ -1,0 +1,39 @@
+{
+  "namespace": "com.avro.SchemaRegistry.dto",
+  "type": "record",
+  "name": "OrderEvent",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string"
+    },
+    {
+      "name": "customerId",
+      "type": "string"
+    },
+    {
+      "name": "orderDate",
+      "type": "string"
+    },
+    {
+      "name": "totalAmount",
+      "type": "double"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "USD"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "CREATED"
+    },
+    {
+      "name": "paymentMethod",
+      "type": "string",
+      "default": "UNKNOWN"
+    }
+    
+  ]
+}
