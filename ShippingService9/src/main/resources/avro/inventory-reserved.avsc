@@ -1,0 +1,30 @@
+{
+  "namespace": "com.Inventory.model",
+  "type": "record",
+  "name": "InventoryReservedEvent",
+  "fields": [
+    { "name": "orderId", "type": "long" },
+    { "name": "customerId", "type": "string" },
+    { "name": "customerEmail", "type": "string" },
+    { 
+      "name": "orderDate", 
+      "type": { "type": "string", "logicalType": "timestamp-millis" }
+    },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "name": "InventoryItem",
+          "type": "record",
+          "fields": [
+            { "name": "productId", "type": "string" },
+            { "name": "quantity", "type": "int" }
+          ]
+        }
+      }
+    },
+    { "name": "address", "type": "string" },
+    {"name": "timestamp", "type": "long", "default": 0}
+  ]
+}

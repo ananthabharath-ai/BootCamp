@@ -1,0 +1,17 @@
+{
+  "namespace": "com.Shipping.model",
+  "type": "record",
+  "name": "ShipmentCreatedEvent",
+  "fields": [
+    { "name": "orderId", "type": "long" },
+    { "name": "shipmentId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    { "name": "customerEmail", "type": "string" },
+    { "name": "carrier", "type": "string" },
+    { "name": "trackingNumber", "type": "string" },
+    { "name": "shipmentDate", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+   	{ "name": "estimatedDeliveryDate", "type": "string" },
+    { "name": "timestamp", "type": { "type": "long", "logicalType": "timestamp-millis" } },
+    { "name": "replayId", "type": ["null", "string"], "default": null}
+  ]
+}

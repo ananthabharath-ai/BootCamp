@@ -1,0 +1,25 @@
+{
+  "namespace": "com.inventory.model",
+  "type": "record",
+  "name": "PaymentProcessedEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "amount", "type": "double" },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "name": "Item",
+          "type": "record",
+          "fields": [
+            { "name": "productId", "type": "string" },
+            { "name": "quantity", "type": "int" }
+          ]
+        }
+      }
+    },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" }
+  ]
+}

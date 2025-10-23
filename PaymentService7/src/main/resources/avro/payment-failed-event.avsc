@@ -1,0 +1,12 @@
+{
+  "namespace": "com.payment.model",
+  "type": "record",
+  "name": "PaymentFailedEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "reason", "type": "string" },
+    { "name": "amount", "type": "double" },
+    { "name": "status", "type": "string", "default": "FAILED" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" }
+  ]
+}

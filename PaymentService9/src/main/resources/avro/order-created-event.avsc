@@ -1,0 +1,30 @@
+{
+  "namespace": "com.order.model",
+  "type": "record",
+  "name": "OrderCreatedEvent",
+  "fields": [
+    {"name": "orderId", "type": "long"},
+    {"name": "customerId", "type": "string"},
+    {"name": "email", "type": "string", "default": ""},
+    {"name": "totalAmount", "type": "double"},
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            {"name": "productId", "type": "string"},
+            {"name": "quantity", "type": "int"},
+            {"name": "price", "type": "double"}
+          ]
+        }
+      }
+    },
+    {"name": "address", "type": "string"},
+    {"name": "orderDate", "type": "string","default": "1970-01-01T00:00:00"},
+    {"name": "timestamp", "type": "long", "default": 0},
+    {"name": "status", "type": "string"}
+  ]
+}

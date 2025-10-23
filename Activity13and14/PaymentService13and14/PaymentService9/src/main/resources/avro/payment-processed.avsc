@@ -1,0 +1,32 @@
+{
+  "namespace": "com.payment.model",
+  "type": "record",
+  "name": "PaymentCompletedEvent",
+  "fields": 
+  [
+    { "name": "orderId", "type": "long" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "customerId", "type": "string" },
+    { "name": "customerEmail", "type": "string" },
+    { "name": "orderDate", "type":"string"},
+    { "name": "amount", "type": "double" },
+    {
+      "name": "items",
+      "type": {
+        "type": "array",
+        "items": {
+          "type": "record",
+          "name": "OrderItem",
+          "fields": [
+            {"name": "productId", "type": "string"},
+            {"name": "quantity", "type": "int"},
+            {"name": "price", "type": "double"}
+          ]
+        }
+      }
+    },
+    { "name": "address", "type": "string" },
+    {"name": "timestamp", "type": "long", "default": 0},
+	{ "name": "replayId", "type": ["null", "string"], "default": null }  
+ ]
+}

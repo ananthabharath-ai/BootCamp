@@ -2,7 +2,6 @@ package com.kafka.BootCampProducer.service;
 
 import java.util.concurrent.CompletableFuture;
 
-import org.apache.kafka.clients.admin.NewTopic;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
@@ -14,8 +13,7 @@ public class KafkaMessagePublisher {
 	@Autowired
 	private KafkaTemplate<String,Object> kafkaTemplate;
 	
-	//KafkaTemplate it is spring class used for send message to kafka topic
-	// we are passing message from controller
+	//KafkaTemplate is a spring class used for sending message to a kafka topic
 	public void sendMessageToTopic(String message) {
 		
 		// we can inject template through that we can talk with kafka

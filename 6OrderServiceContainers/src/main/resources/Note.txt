@@ -1,0 +1,5 @@
+1. Run the zookeeper,kafka,schemaregistry,kafkui,postgres,mongodb containers and start the application
+2. send the order json using the postman and then the orderid wil be generated and will be stored in postgres
+   then orderCreatedEvent is generated and will be stored in the kafka and can be seen in kafka ui localhost:9090
+   and in the mongodb orderEvent will be stored it can be accessed using the following command.
+3. docker exec -it mongo_payment_db mongosh -u root -p password --authenticationDatabase admin

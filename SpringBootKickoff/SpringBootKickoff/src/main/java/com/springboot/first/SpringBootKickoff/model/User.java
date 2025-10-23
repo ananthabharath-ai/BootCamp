@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import io.micrometer.common.lang.NonNull;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -26,11 +25,11 @@ public class User {
     @Column(nullable = false, unique = true)
     private String phoneNumber;
 
-    @CreationTimestamp // Auto-set when inserted
-    @Column(updatable = false) // Prevent manual update
+    @CreationTimestamp 
+    @Column(updatable = false) 
     private LocalDateTime createdAt;
     
-    @UpdateTimestamp // Auto-set when updated
+    @UpdateTimestamp 
     private LocalDateTime updatedAt;
 
     public User() {

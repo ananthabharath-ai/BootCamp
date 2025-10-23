@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    command: ["-storage", "file", "-datasource", "/mailhog/mailhog.db"]
+    ports:
+      - "1025:1025"  # SMTP port for sending emails
+      - "8025:8025"  # Web UI port
+    networks:
+      - resources_default
+    volumes:
+      - mailhog_data:/mailhog
+
+volumes:
+  mailhog_data:
+
+networks:
+  resources_default:
+    external: true

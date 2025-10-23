@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 public class KafkaTopicConfig {
 
     @Bean
-    public NewTopic createTopic() {
+    NewTopic createTopic() {
         return new NewTopic("order.created", 3, (short) 1);
     }
 }

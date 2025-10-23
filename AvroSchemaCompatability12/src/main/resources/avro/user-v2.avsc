@@ -1,0 +1,11 @@
+{
+	"namespace" : "com.compatability.model",
+	"type"      : "record",
+	"name"      : "User1",
+	"fields"    : [
+					{"name" : "id"   ,"type" : "int"},
+					{"name" : "name" ,"type" : "string","aliases" : ["username"]},
+					{"name" : "email","type" : "string"},
+					{"name" : "phone","type" : ["null","string"],"default" : null}
+				  ]
+}

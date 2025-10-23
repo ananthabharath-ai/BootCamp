@@ -12,7 +12,7 @@ public class KafkaConfig {
 	private String topicName;
 	
 	@Bean
-	public NewTopic createTopic() {
+	NewTopic createTopic() {
 		return new NewTopic(topicName, 3, (short) 1); // 3 partitions, replication factor 1
 	}
 }

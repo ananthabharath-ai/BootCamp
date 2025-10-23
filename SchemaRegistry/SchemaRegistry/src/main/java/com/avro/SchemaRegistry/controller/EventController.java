@@ -13,7 +13,7 @@ public class EventController {
     @Autowired
     private OrderCreatedEventProducer orderProducer;
     
-	 // New endpoint for OrderCreatedEvent
+	// New endpoint for OrderCreatedEvent
     @PostMapping("/events/order")
     public String sendOrderMessage(@RequestBody OrderEvent orderEvent) {
         orderProducer.send(orderEvent);

@@ -1,0 +1,11 @@
+{
+  "namespace": "com.inventory.model",
+  "type": "record",
+  "name": "OrderCancelledEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "reason", "type": "string" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" },
+    { "name": "status", "type": { "type": "enum", "name": "OrderStatus", "symbols": ["CANCELLED"] } }
+  ]
+}

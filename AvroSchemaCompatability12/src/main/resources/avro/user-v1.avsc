@@ -1,0 +1,10 @@
+{
+	"namespace" : "com.compatability.model",
+	"type"      : "record",
+	"name"      : "User1",
+	"fields"    : [
+					{"name" : "id","type" : "int"},
+					{"name" : "name","type" : "string"},
+					{"name" : "email","type" : "string"}
+				  ]
+}

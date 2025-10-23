@@ -1,0 +1,17 @@
+1. First i checked the old network where the zookeeper,kafka,schemaregitry,kafka-ui,postgres and mongodb are running
+2. By using the following steps 
+   1. docker netork ls
+   2. docker ps -> Listed all running containers
+   3. docker inspect kafka -> inspect one container from compose stack and then look for section
+   	  "Networks": {
+		    "resources_default": {
+		        "IPAddress": "172.20.0.3",
+		        ...
+		    }
+		}
+	   here we can see which network it belongs
+	4. docker-compose up -d
+3. To test if the mailhog in the same network use the below commands
+   1. docker ps -> to check it is running or not
+   2. docker network inspect resources_default -> and check in the containers field if its thier then 
+   												  the mailhog is same netowork as above containers

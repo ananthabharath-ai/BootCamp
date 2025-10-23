@@ -1,0 +1,1422 @@
+2025-09-18 11:39:48.100 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Starting EventHandlingApplication using Java 21.0.8 with PID 13100 (D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling\target\classes started by anantha.bharath_acuv in D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling)
+2025-09-18 11:39:48.102 [DEBUG] [main   ] c.r.E.EventHandlingApplication           : Running with Spring Boot v3.5.5, Spring v6.2.10
+2025-09-18 11:39:48.103 [INFO ] [main   ] c.r.E.EventHandlingApplication           : No active profile set, falling back to 1 default profile: "default"
+2025-09-18 11:39:48.826 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:39:48.829 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-18 11:39:48.870 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.mongodb.repository.PaymentEventLogRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2025-09-18 11:39:48.894 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 58 ms. Found 1 JPA repository interface.
+2025-09-18 11:39:48.947 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:39:48.947 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2025-09-18 11:39:48.960 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.postgres.repository.PaymentTransactionRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2025-09-18 11:39:48.969 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 1 MongoDB repository interface.
+2025-09-18 11:39:49.377 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8086 (http)
+2025-09-18 11:39:49.390 [INFO ] [main   ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-18 11:39:49.390 [INFO ] [main   ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-18 11:39:49.459 [INFO ] [main   ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-18 11:39:49.460 [INFO ] [main   ] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1304 ms
+2025-09-18 11:39:49.658 [INFO ] [main   ] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-18 11:39:49.715 [INFO ] [main   ] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-18 11:39:49.770 [INFO ] [main   ] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-18 11:39:50.062 [INFO ] [main   ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-18 11:39:50.087 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-18 11:39:50.242 [INFO ] [main   ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@ba562e0
+2025-09-18 11:39:50.244 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-18 11:39:50.288 [WARN ] [main   ] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-18 11:39:50.313 [INFO ] [main   ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.14
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-18 11:39:51.190 [INFO ] [main   ] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-18 11:39:51.268 [DEBUG] [main   ] org.hibernate.SQL                        : create table payment_transactions (id bigint generated by default as identity, amount float(53), gateway_payment_id varchar(255), order_id varchar(255), status varchar(255), transaction_date timestamp(6), primary key (id))
+2025-09-18 11:39:51.313 [INFO ] [main   ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:39:51.708 [INFO ] [main   ] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.5.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Eclipse Adoptium/21.0.8+9-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=MongoCredential{mechanism=null, userName='root', source='admin', password=<hidden>, mechanismProperties=<hidden>}, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@143900a6, com.mongodb.Jep395RecordCodecProvider@712594f4, com.mongodb.KotlinCodecProvider@30a4a111]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2025-09-18 11:39:51.719 [INFO ] [t:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=17, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=21630400, minRoundTripTimeNanos=0}
+2025-09-18 11:39:52.155 [WARN ] [main   ] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-18 11:39:52.620 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8086 (http) with context path '/'
+2025-09-18 11:39:52.668 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:92]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+2025-09-18 11:39:52.745 [INFO ] [main   ] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 11:39:52.789 [INFO ] [main   ] i.c.k.s.KafkaAvroDeserializerConfig      : KafkaAvroDeserializerConfig values: 
+	auto.register.schemas = true
+	avro.reflection.allow.null = false
+	avro.use.logical.type.converters = false
+	basic.auth.credentials.source = URL
+	basic.auth.user.info = [hidden]
+	bearer.auth.cache.expiry.buffer.seconds = 300
+	bearer.auth.client.id = null
+	bearer.auth.client.secret = null
+	bearer.auth.credentials.source = STATIC_TOKEN
+	bearer.auth.custom.provider.class = null
+	bearer.auth.identity.pool.id = null
+	bearer.auth.issuer.endpoint.url = null
+	bearer.auth.logical.cluster = null
+	bearer.auth.scope = null
+	bearer.auth.scope.claim.name = scope
+	bearer.auth.sub.claim.name = sub
+	bearer.auth.token = [hidden]
+	context.name.strategy = class io.confluent.kafka.serializers.context.NullContextNameStrategy
+	http.connect.timeout.ms = 60000
+	http.read.timeout.ms = 60000
+	id.compatibility.strict = true
+	key.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+	latest.cache.size = 1000
+	latest.cache.ttl.sec = -1
+	latest.compatibility.strict = true
+	max.schemas.per.subject = 1000
+	normalize.schemas = false
+	proxy.host = 
+	proxy.port = -1
+	rule.actions = []
+	rule.executors = []
+	rule.service.loader.enable = true
+	schema.format = null
+	schema.reflection = false
+	schema.registry.basic.auth.user.info = [hidden]
+	schema.registry.ssl.cipher.suites = null
+	schema.registry.ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	schema.registry.ssl.endpoint.identification.algorithm = https
+	schema.registry.ssl.engine.factory.class = null
+	schema.registry.ssl.key.password = null
+	schema.registry.ssl.keymanager.algorithm = SunX509
+	schema.registry.ssl.keystore.certificate.chain = null
+	schema.registry.ssl.keystore.key = null
+	schema.registry.ssl.keystore.location = null
+	schema.registry.ssl.keystore.password = null
+	schema.registry.ssl.keystore.type = JKS
+	schema.registry.ssl.protocol = TLSv1.3
+	schema.registry.ssl.provider = null
+	schema.registry.ssl.secure.random.implementation = null
+	schema.registry.ssl.trustmanager.algorithm = PKIX
+	schema.registry.ssl.truststore.certificates = null
+	schema.registry.ssl.truststore.location = null
+	schema.registry.ssl.truststore.password = null
+	schema.registry.ssl.truststore.type = JKS
+	schema.registry.url = [http://localhost:8081]
+	specific.avro.key.type = null
+	specific.avro.reader = true
+	specific.avro.value.type = null
+	use.latest.version = false
+	use.latest.with.metadata = null
+	use.schema.id = -1
+	value.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+
+2025-09-18 11:39:53.001 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : These configurations '[schema.registry.url, specific.avro.reader]' were supplied but are not used yet.
+2025-09-18 11:39:53.005 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2025-09-18 11:39:53.005 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2025-09-18 11:39:53.005 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1758175793003
+2025-09-18 11:39:53.008 [INFO ] [main   ] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Subscribed to topic(s): order_created_topic
+2025-09-18 11:39:53.024 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Started EventHandlingApplication in 5.417 seconds (process running for 6.265)
+2025-09-18 11:39:53.702 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:53.705 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:53.705 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:53.798 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:53.799 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:53.799 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:53.901 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:53.901 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:53.901 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:54.106 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:54.106 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:54.106 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:54.598 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:54.598 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:54.599 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:55.564 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:55.564 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:55.565 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:56.426 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:56.426 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:56.426 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:57.431 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:57.432 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:57.437 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:58.442 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:58.442 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:58.442 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:39:59.444 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:39:59.444 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:39:59.444 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:00.445 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:00.446 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:00.446 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:01.447 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:01.447 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:01.447 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:02.344 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:02.344 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:02.345 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:03.344 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:03.345 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:03.345 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:04.255 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:04.255 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:04.255 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:05.220 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:05.220 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:05.220 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:06.233 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:06.233 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:06.233 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:07.196 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:07.196 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:07.197 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:08.198 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:08.198 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:08.200 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:09.201 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:09.201 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:09.202 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:10.202 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:10.202 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:10.207 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:11.125 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:11.126 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:11.127 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:11.989 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:11.989 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:11.989 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:12.849 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:12.849 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:12.849 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:13.757 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:13.759 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:13.763 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:14.764 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:14.764 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:14.764 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:15.701 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:15.701 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:15.701 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:16.756 [INFO ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Node -1 disconnected.
+2025-09-18 11:40:16.757 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Connection to node -1 (localhost/127.0.0.1:92) could not be established. Node may not be available.
+2025-09-18 11:40:16.757 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Bootstrap broker localhost:92 (id: -1 rack: null) disconnected
+2025-09-18 11:40:17.327 [INFO ] [7.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2025-09-18 11:40:17.330 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:40:17.330 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:40:17.330 [INFO ] [0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Unsubscribed all topics or patterns and assigned partitions
+2025-09-18 11:40:17.332 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:40:17.333 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:40:17.337 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 11:40:17.337 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 11:40:17.337 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 11:40:17.338 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 11:40:17.344 [INFO ] [0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-payment-service-group-1 unregistered
+2025-09-18 11:40:17.344 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: Consumer stopped
+2025-09-18 11:40:17.346 [INFO ] [7.0.0.1] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-18 11:40:17.370 [INFO ] [hutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-18 11:40:17.378 [INFO ] [7.0.0.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:40:17.382 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-18 11:40:17.391 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-18 11:44:54.683 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Starting EventHandlingApplication using Java 21.0.8 with PID 24692 (D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling\target\classes started by anantha.bharath_acuv in D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling)
+2025-09-18 11:44:54.686 [DEBUG] [main   ] c.r.E.EventHandlingApplication           : Running with Spring Boot v3.5.5, Spring v6.2.10
+2025-09-18 11:44:54.689 [INFO ] [main   ] c.r.E.EventHandlingApplication           : No active profile set, falling back to 1 default profile: "default"
+2025-09-18 11:44:55.624 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:44:55.629 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-18 11:44:55.751 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.mongodb.repository.PaymentEventLogRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2025-09-18 11:44:55.844 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 193 ms. Found 1 JPA repository interface.
+2025-09-18 11:44:55.983 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:44:55.984 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2025-09-18 11:44:56.003 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.postgres.repository.PaymentTransactionRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2025-09-18 11:44:56.020 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 1 MongoDB repository interface.
+2025-09-18 11:44:57.042 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8086 (http)
+2025-09-18 11:44:57.068 [INFO ] [main   ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-18 11:44:57.069 [INFO ] [main   ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-18 11:44:57.191 [INFO ] [main   ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-18 11:44:57.196 [INFO ] [main   ] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2424 ms
+2025-09-18 11:44:57.551 [INFO ] [main   ] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-18 11:44:57.606 [INFO ] [main   ] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-18 11:44:57.649 [INFO ] [main   ] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-18 11:44:57.933 [INFO ] [main   ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-18 11:44:57.962 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-18 11:44:58.118 [INFO ] [main   ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@38e00b47
+2025-09-18 11:44:58.119 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-18 11:44:58.151 [WARN ] [main   ] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-18 11:44:58.178 [INFO ] [main   ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.14
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-18 11:44:58.916 [INFO ] [main   ] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-18 11:44:58.973 [INFO ] [main   ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:44:59.275 [INFO ] [main   ] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.5.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Eclipse Adoptium/21.0.8+9-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=MongoCredential{mechanism=null, userName='root', source='admin', password=<hidden>, mechanismProperties=<hidden>}, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@374bf34b, com.mongodb.Jep395RecordCodecProvider@67aaf882, com.mongodb.KotlinCodecProvider@6efc9d3f]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2025-09-18 11:44:59.289 [INFO ] [t:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=17, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=26151900, minRoundTripTimeNanos=0}
+2025-09-18 11:44:59.666 [WARN ] [main   ] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-18 11:45:00.107 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8086 (http) with context path '/'
+2025-09-18 11:45:00.147 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+2025-09-18 11:45:00.205 [INFO ] [main   ] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 11:45:00.255 [INFO ] [main   ] i.c.k.s.KafkaAvroDeserializerConfig      : KafkaAvroDeserializerConfig values: 
+	auto.register.schemas = true
+	avro.reflection.allow.null = false
+	avro.use.logical.type.converters = false
+	basic.auth.credentials.source = URL
+	basic.auth.user.info = [hidden]
+	bearer.auth.cache.expiry.buffer.seconds = 300
+	bearer.auth.client.id = null
+	bearer.auth.client.secret = null
+	bearer.auth.credentials.source = STATIC_TOKEN
+	bearer.auth.custom.provider.class = null
+	bearer.auth.identity.pool.id = null
+	bearer.auth.issuer.endpoint.url = null
+	bearer.auth.logical.cluster = null
+	bearer.auth.scope = null
+	bearer.auth.scope.claim.name = scope
+	bearer.auth.sub.claim.name = sub
+	bearer.auth.token = [hidden]
+	context.name.strategy = class io.confluent.kafka.serializers.context.NullContextNameStrategy
+	http.connect.timeout.ms = 60000
+	http.read.timeout.ms = 60000
+	id.compatibility.strict = true
+	key.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+	latest.cache.size = 1000
+	latest.cache.ttl.sec = -1
+	latest.compatibility.strict = true
+	max.schemas.per.subject = 1000
+	normalize.schemas = false
+	proxy.host = 
+	proxy.port = -1
+	rule.actions = []
+	rule.executors = []
+	rule.service.loader.enable = true
+	schema.format = null
+	schema.reflection = false
+	schema.registry.basic.auth.user.info = [hidden]
+	schema.registry.ssl.cipher.suites = null
+	schema.registry.ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	schema.registry.ssl.endpoint.identification.algorithm = https
+	schema.registry.ssl.engine.factory.class = null
+	schema.registry.ssl.key.password = null
+	schema.registry.ssl.keymanager.algorithm = SunX509
+	schema.registry.ssl.keystore.certificate.chain = null
+	schema.registry.ssl.keystore.key = null
+	schema.registry.ssl.keystore.location = null
+	schema.registry.ssl.keystore.password = null
+	schema.registry.ssl.keystore.type = JKS
+	schema.registry.ssl.protocol = TLSv1.3
+	schema.registry.ssl.provider = null
+	schema.registry.ssl.secure.random.implementation = null
+	schema.registry.ssl.trustmanager.algorithm = PKIX
+	schema.registry.ssl.truststore.certificates = null
+	schema.registry.ssl.truststore.location = null
+	schema.registry.ssl.truststore.password = null
+	schema.registry.ssl.truststore.type = JKS
+	schema.registry.url = [http://localhost:8081]
+	specific.avro.key.type = null
+	specific.avro.reader = true
+	specific.avro.value.type = null
+	use.latest.version = false
+	use.latest.with.metadata = null
+	use.schema.id = -1
+	value.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+
+2025-09-18 11:45:00.423 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : These configurations '[schema.registry.url, specific.avro.reader]' were supplied but are not used yet.
+2025-09-18 11:45:00.426 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2025-09-18 11:45:00.426 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2025-09-18 11:45:00.426 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1758176100424
+2025-09-18 11:45:00.429 [INFO ] [main   ] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Subscribed to topic(s): order_created_topic
+2025-09-18 11:45:00.442 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Started EventHandlingApplication in 6.389 seconds (process running for 7.292)
+2025-09-18 11:45:00.887 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {order_created_topic=LEADER_NOT_AVAILABLE}
+2025-09-18 11:45:00.888 [INFO ] [0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Cluster ID: bHb1r4KoTpisqVQ8T8nEJQ
+2025-09-18 11:45:00.890 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2025-09-18 11:45:00.895 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 11:45:00.922 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303
+2025-09-18 11:45:00.922 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 11:45:00.936 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303', protocol='range'}
+2025-09-18 11:45:01.005 [WARN ] [0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {order_created_topic=LEADER_NOT_AVAILABLE}
+2025-09-18 11:45:01.012 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Finished assignment for group at generation 1: {consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303=Assignment(partitions=[])}
+2025-09-18 11:45:01.031 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303', protocol='range'}
+2025-09-18 11:45:01.032 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Notifying assignor about the new Assignment(partitions=[])
+2025-09-18 11:45:01.033 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Adding newly assigned partitions: 
+2025-09-18 11:45:01.033 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions assigned: []
+2025-09-18 11:45:01.248 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: cached metadata has changed from (version3: {order_created_topic=[]}) at the beginning of the rebalance to (version4: {order_created_topic=[NO_RACKS]})
+2025-09-18 11:45:01.250 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Revoke previously assigned partitions 
+2025-09-18 11:45:01.250 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions revoked: []
+2025-09-18 11:45:01.250 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 11:45:01.254 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303', protocol='range'}
+2025-09-18 11:45:01.257 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Finished assignment for group at generation 2: {consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303=Assignment(partitions=[order_created_topic-0])}
+2025-09-18 11:45:01.262 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303', protocol='range'}
+2025-09-18 11:45:01.262 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Notifying assignor about the new Assignment(partitions=[order_created_topic-0])
+2025-09-18 11:45:01.264 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Adding newly assigned partitions: order_created_topic-0
+2025-09-18 11:45:01.270 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Found no committed offset for partition order_created_topic-0
+2025-09-18 11:45:01.280 [INFO ] [0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting offset for partition order_created_topic-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}.
+2025-09-18 11:45:01.283 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions assigned: [order_created_topic-0]
+2025-09-18 11:45:56.191 [INFO ] [-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-18 11:45:56.191 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-18 11:45:56.193 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-09-18 11:48:12.257 [INFO ] [7.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2025-09-18 11:48:12.262 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Revoke previously assigned partitions order_created_topic-0
+2025-09-18 11:48:12.262 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions revoked: [order_created_topic-0]
+2025-09-18 11:48:12.262 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Member consumer-payment-service-group-1-e79b8e2c-34d2-446f-b5a6-15fbed533303 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2025-09-18 11:48:12.263 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:48:12.263 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:48:12.263 [INFO ] [0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Unsubscribed all topics or patterns and assigned partitions
+2025-09-18 11:48:12.264 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:48:12.264 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:48:12.495 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 11:48:12.495 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 11:48:12.495 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 11:48:12.495 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 11:48:12.502 [INFO ] [0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-payment-service-group-1 unregistered
+2025-09-18 11:48:12.502 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: Consumer stopped
+2025-09-18 11:48:12.504 [INFO ] [7.0.0.1] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-18 11:48:12.525 [INFO ] [hutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-18 11:48:12.532 [INFO ] [7.0.0.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:48:12.534 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-18 11:48:12.540 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-18 11:48:14.999 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Starting EventHandlingApplication using Java 21.0.8 with PID 17276 (D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling\target\classes started by anantha.bharath_acuv in D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling)
+2025-09-18 11:48:15.001 [DEBUG] [main   ] c.r.E.EventHandlingApplication           : Running with Spring Boot v3.5.5, Spring v6.2.10
+2025-09-18 11:48:15.001 [INFO ] [main   ] c.r.E.EventHandlingApplication           : No active profile set, falling back to 1 default profile: "default"
+2025-09-18 11:48:15.527 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:48:15.528 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-18 11:48:15.577 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.mongodb.repository.PaymentEventLogRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2025-09-18 11:48:15.606 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 69 ms. Found 1 JPA repository interface.
+2025-09-18 11:48:15.640 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 11:48:15.641 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2025-09-18 11:48:15.648 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.postgres.repository.PaymentTransactionRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2025-09-18 11:48:15.653 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 11 ms. Found 1 MongoDB repository interface.
+2025-09-18 11:48:16.049 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8086 (http)
+2025-09-18 11:48:16.059 [INFO ] [main   ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-18 11:48:16.060 [INFO ] [main   ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-18 11:48:16.118 [INFO ] [main   ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-18 11:48:16.119 [INFO ] [main   ] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1074 ms
+2025-09-18 11:48:16.262 [INFO ] [main   ] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-18 11:48:16.303 [INFO ] [main   ] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-18 11:48:16.329 [INFO ] [main   ] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-18 11:48:16.578 [INFO ] [main   ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-18 11:48:16.607 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-18 11:48:16.754 [INFO ] [main   ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@cae2a97
+2025-09-18 11:48:16.756 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-18 11:48:16.782 [WARN ] [main   ] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-18 11:48:16.803 [INFO ] [main   ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.14
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-18 11:48:17.602 [INFO ] [main   ] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-18 11:48:17.664 [INFO ] [main   ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:48:17.981 [INFO ] [main   ] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.5.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Eclipse Adoptium/21.0.8+9-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=MongoCredential{mechanism=null, userName='root', source='admin', password=<hidden>, mechanismProperties=<hidden>}, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7f6a6d46, com.mongodb.Jep395RecordCodecProvider@238a7e3d, com.mongodb.KotlinCodecProvider@7ed5cc8c]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2025-09-18 11:48:17.990 [INFO ] [t:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=17, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=18021100, minRoundTripTimeNanos=0}
+2025-09-18 11:48:18.318 [WARN ] [main   ] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-18 11:48:18.686 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8086 (http) with context path '/'
+2025-09-18 11:48:18.720 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+2025-09-18 11:48:18.759 [INFO ] [main   ] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 11:48:18.789 [INFO ] [main   ] i.c.k.s.KafkaAvroDeserializerConfig      : KafkaAvroDeserializerConfig values: 
+	auto.register.schemas = true
+	avro.reflection.allow.null = false
+	avro.use.logical.type.converters = false
+	basic.auth.credentials.source = URL
+	basic.auth.user.info = [hidden]
+	bearer.auth.cache.expiry.buffer.seconds = 300
+	bearer.auth.client.id = null
+	bearer.auth.client.secret = null
+	bearer.auth.credentials.source = STATIC_TOKEN
+	bearer.auth.custom.provider.class = null
+	bearer.auth.identity.pool.id = null
+	bearer.auth.issuer.endpoint.url = null
+	bearer.auth.logical.cluster = null
+	bearer.auth.scope = null
+	bearer.auth.scope.claim.name = scope
+	bearer.auth.sub.claim.name = sub
+	bearer.auth.token = [hidden]
+	context.name.strategy = class io.confluent.kafka.serializers.context.NullContextNameStrategy
+	http.connect.timeout.ms = 60000
+	http.read.timeout.ms = 60000
+	id.compatibility.strict = true
+	key.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+	latest.cache.size = 1000
+	latest.cache.ttl.sec = -1
+	latest.compatibility.strict = true
+	max.schemas.per.subject = 1000
+	normalize.schemas = false
+	proxy.host = 
+	proxy.port = -1
+	rule.actions = []
+	rule.executors = []
+	rule.service.loader.enable = true
+	schema.format = null
+	schema.reflection = false
+	schema.registry.basic.auth.user.info = [hidden]
+	schema.registry.ssl.cipher.suites = null
+	schema.registry.ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	schema.registry.ssl.endpoint.identification.algorithm = https
+	schema.registry.ssl.engine.factory.class = null
+	schema.registry.ssl.key.password = null
+	schema.registry.ssl.keymanager.algorithm = SunX509
+	schema.registry.ssl.keystore.certificate.chain = null
+	schema.registry.ssl.keystore.key = null
+	schema.registry.ssl.keystore.location = null
+	schema.registry.ssl.keystore.password = null
+	schema.registry.ssl.keystore.type = JKS
+	schema.registry.ssl.protocol = TLSv1.3
+	schema.registry.ssl.provider = null
+	schema.registry.ssl.secure.random.implementation = null
+	schema.registry.ssl.trustmanager.algorithm = PKIX
+	schema.registry.ssl.truststore.certificates = null
+	schema.registry.ssl.truststore.location = null
+	schema.registry.ssl.truststore.password = null
+	schema.registry.ssl.truststore.type = JKS
+	schema.registry.url = [http://localhost:8081]
+	specific.avro.key.type = null
+	specific.avro.reader = true
+	specific.avro.value.type = null
+	use.latest.version = false
+	use.latest.with.metadata = null
+	use.schema.id = -1
+	value.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+
+2025-09-18 11:48:18.948 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : These configurations '[schema.registry.url, specific.avro.reader]' were supplied but are not used yet.
+2025-09-18 11:48:18.951 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2025-09-18 11:48:18.951 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2025-09-18 11:48:18.951 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1758176298948
+2025-09-18 11:48:18.954 [INFO ] [main   ] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Subscribed to topic(s): order_created_topic
+2025-09-18 11:48:18.968 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Started EventHandlingApplication in 4.347 seconds (process running for 4.908)
+2025-09-18 11:48:19.334 [INFO ] [0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Cluster ID: bHb1r4KoTpisqVQ8T8nEJQ
+2025-09-18 11:48:19.335 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2025-09-18 11:48:19.337 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 11:48:19.355 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-group-1-a79b6b91-2e31-435c-b1ba-6fde5edc251b
+2025-09-18 11:48:19.355 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 11:48:19.360 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully joined group with generation Generation{generationId=4, memberId='consumer-payment-service-group-1-a79b6b91-2e31-435c-b1ba-6fde5edc251b', protocol='range'}
+2025-09-18 11:48:19.365 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Finished assignment for group at generation 4: {consumer-payment-service-group-1-a79b6b91-2e31-435c-b1ba-6fde5edc251b=Assignment(partitions=[order_created_topic-0])}
+2025-09-18 11:48:19.373 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully synced group in generation Generation{generationId=4, memberId='consumer-payment-service-group-1-a79b6b91-2e31-435c-b1ba-6fde5edc251b', protocol='range'}
+2025-09-18 11:48:19.373 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Notifying assignor about the new Assignment(partitions=[order_created_topic-0])
+2025-09-18 11:48:19.375 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Adding newly assigned partitions: order_created_topic-0
+2025-09-18 11:48:19.381 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Found no committed offset for partition order_created_topic-0
+2025-09-18 11:48:19.394 [INFO ] [0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting offset for partition order_created_topic-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}.
+2025-09-18 11:48:19.395 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions assigned: [order_created_topic-0]
+2025-09-18 11:49:34.775 [INFO ] [-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-18 11:49:34.776 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-18 11:49:34.777 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-09-18 11:55:13.226 [INFO ] [7.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2025-09-18 11:55:13.236 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Revoke previously assigned partitions order_created_topic-0
+2025-09-18 11:55:13.236 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions revoked: [order_created_topic-0]
+2025-09-18 11:55:13.237 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Member consumer-payment-service-group-1-a79b6b91-2e31-435c-b1ba-6fde5edc251b sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2025-09-18 11:55:13.237 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:55:13.237 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:55:13.238 [INFO ] [0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Unsubscribed all topics or patterns and assigned partitions
+2025-09-18 11:55:13.240 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 11:55:13.240 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 11:55:13.716 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 11:55:13.716 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 11:55:13.716 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 11:55:13.716 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 11:55:13.725 [INFO ] [0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-payment-service-group-1 unregistered
+2025-09-18 11:55:13.725 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: Consumer stopped
+2025-09-18 11:55:13.727 [INFO ] [7.0.0.1] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-18 11:55:13.751 [INFO ] [hutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-18 11:55:13.758 [INFO ] [7.0.0.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 11:55:13.759 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-18 11:55:13.767 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-18 12:02:42.554 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Starting EventHandlingApplication using Java 21.0.8 with PID 24008 (D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling\target\classes started by anantha.bharath_acuv in D:\AcuverOtherThanOms\BootCamp oms\EventHandling\EventHandling)
+2025-09-18 12:02:42.558 [DEBUG] [main   ] c.r.E.EventHandlingApplication           : Running with Spring Boot v3.5.5, Spring v6.2.10
+2025-09-18 12:02:42.564 [INFO ] [main   ] c.r.E.EventHandlingApplication           : No active profile set, falling back to 1 default profile: "default"
+2025-09-18 12:02:43.684 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 12:02:43.687 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-18 12:02:43.801 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data JPA - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.mongodb.repository.PaymentEventLogRepository; If you want this repository to be a JPA repository, consider annotating your entities with one of these annotations: jakarta.persistence.Entity, jakarta.persistence.MappedSuperclass (preferred), or consider extending one of the following types with your repository: org.springframework.data.jpa.repository.JpaRepository
+2025-09-18 12:02:43.890 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 173 ms. Found 1 JPA repository interface.
+2025-09-18 12:02:43.993 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-18 12:02:44.000 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data MongoDB repositories in DEFAULT mode.
+2025-09-18 12:02:44.031 [INFO ] [main   ] .RepositoryConfigurationExtensionSupport : Spring Data MongoDB - Could not safely identify store assignment for repository candidate interface com.retry.EventHandling.persistence.postgres.repository.PaymentTransactionRepository; If you want this repository to be a MongoDB repository, consider annotating your entities with one of these annotations: org.springframework.data.mongodb.core.mapping.Document (preferred), or consider extending one of the following types with your repository: org.springframework.data.mongodb.repository.MongoRepository
+2025-09-18 12:02:44.071 [INFO ] [main   ] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 1 MongoDB repository interface.
+2025-09-18 12:02:45.317 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8086 (http)
+2025-09-18 12:02:45.345 [INFO ] [main   ] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-18 12:02:45.346 [INFO ] [main   ] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2025-09-18 12:02:45.450 [INFO ] [main   ] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-18 12:02:45.451 [INFO ] [main   ] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2798 ms
+2025-09-18 12:02:45.750 [INFO ] [main   ] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-18 12:02:45.861 [INFO ] [main   ] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.26.Final
+2025-09-18 12:02:45.923 [INFO ] [main   ] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-18 12:02:46.337 [INFO ] [main   ] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-18 12:02:46.376 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-18 12:02:46.581 [INFO ] [main   ] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5a90fcaa
+2025-09-18 12:02:46.584 [INFO ] [main   ] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-18 12:02:46.633 [WARN ] [main   ] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-18 12:02:46.666 [INFO ] [main   ] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.14
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-18 12:02:47.567 [INFO ] [main   ] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-18 12:02:47.636 [INFO ] [main   ] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 12:02:48.199 [INFO ] [main   ] org.mongodb.driver.client                : MongoClient with metadata {"driver": {"name": "mongo-java-driver|sync|spring-boot", "version": "5.5.1"}, "os": {"type": "Windows", "name": "Windows 11", "architecture": "amd64", "version": "10.0"}, "platform": "Java/Eclipse Adoptium/21.0.8+9-LTS"} created with settings MongoClientSettings{readPreference=primary, writeConcern=WriteConcern{w=null, wTimeout=null ms, journal=null}, retryWrites=true, retryReads=true, readConcern=ReadConcern{level=null}, credential=MongoCredential{mechanism=null, userName='root', source='admin', password=<hidden>, mechanismProperties=<hidden>}, transportSettings=null, commandListeners=[], codecRegistry=ProvidersCodecRegistry{codecProviders=[ValueCodecProvider{}, BsonValueCodecProvider{}, DBRefCodecProvider{}, DBObjectCodecProvider{}, DocumentCodecProvider{}, CollectionCodecProvider{}, IterableCodecProvider{}, MapCodecProvider{}, GeoJsonCodecProvider{}, GridFSFileCodecProvider{}, Jsr310CodecProvider{}, JsonObjectCodecProvider{}, BsonCodecProvider{}, EnumCodecProvider{}, com.mongodb.client.model.mql.ExpressionCodecProvider@7d432bc0, com.mongodb.Jep395RecordCodecProvider@6b04689e, com.mongodb.KotlinCodecProvider@4be5b9b1]}, loggerSettings=LoggerSettings{maxDocumentLength=1000}, clusterSettings={hosts=[localhost:27017], srvServiceName=mongodb, mode=SINGLE, requiredClusterType=UNKNOWN, requiredReplicaSetName='null', serverSelector='null', clusterListeners='[]', serverSelectionTimeout='30000 ms', localThreshold='15 ms'}, socketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=0, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, heartbeatSocketSettings=SocketSettings{connectTimeoutMS=10000, readTimeoutMS=10000, receiveBufferSize=0, proxySettings=ProxySettings{host=null, port=null, username=null, password=null}}, connectionPoolSettings=ConnectionPoolSettings{maxSize=100, minSize=0, maxWaitTimeMS=120000, maxConnectionLifeTimeMS=0, maxConnectionIdleTimeMS=0, maintenanceInitialDelayMS=0, maintenanceFrequencyMS=60000, connectionPoolListeners=[], maxConnecting=2}, serverSettings=ServerSettings{heartbeatFrequencyMS=10000, minHeartbeatFrequencyMS=500, serverMonitoringMode=AUTO, serverListeners='[]', serverMonitorListeners='[]'}, sslSettings=SslSettings{enabled=false, invalidHostNameAllowed=false, context=null}, applicationName='null', compressorList=[], uuidRepresentation=JAVA_LEGACY, serverApi=null, autoEncryptionSettings=null, dnsClient=null, inetAddressResolver=null, contextProvider=null, timeoutMS=null}
+2025-09-18 12:02:48.213 [INFO ] [t:27017] org.mongodb.driver.cluster               : Monitor thread successfully connected to server with description ServerDescription{address=localhost:27017, type=STANDALONE, cryptd=false, state=CONNECTED, ok=true, minWireVersion=0, maxWireVersion=17, maxDocumentSize=16777216, logicalSessionTimeoutMinutes=30, roundTripTimeNanos=35344100, minRoundTripTimeNanos=0}
+2025-09-18 12:02:48.521 [WARN ] [main   ] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-18 12:02:49.084 [INFO ] [main   ] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8086 (http) with context path '/'
+2025-09-18 12:02:49.130 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-payment-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = payment-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class io.confluent.kafka.serializers.KafkaAvroDeserializer
+
+2025-09-18 12:02:49.192 [INFO ] [main   ] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 12:02:49.232 [INFO ] [main   ] i.c.k.s.KafkaAvroDeserializerConfig      : KafkaAvroDeserializerConfig values: 
+	auto.register.schemas = true
+	avro.reflection.allow.null = false
+	avro.use.logical.type.converters = false
+	basic.auth.credentials.source = URL
+	basic.auth.user.info = [hidden]
+	bearer.auth.cache.expiry.buffer.seconds = 300
+	bearer.auth.client.id = null
+	bearer.auth.client.secret = null
+	bearer.auth.credentials.source = STATIC_TOKEN
+	bearer.auth.custom.provider.class = null
+	bearer.auth.identity.pool.id = null
+	bearer.auth.issuer.endpoint.url = null
+	bearer.auth.logical.cluster = null
+	bearer.auth.scope = null
+	bearer.auth.scope.claim.name = scope
+	bearer.auth.sub.claim.name = sub
+	bearer.auth.token = [hidden]
+	context.name.strategy = class io.confluent.kafka.serializers.context.NullContextNameStrategy
+	http.connect.timeout.ms = 60000
+	http.read.timeout.ms = 60000
+	id.compatibility.strict = true
+	key.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+	latest.cache.size = 1000
+	latest.cache.ttl.sec = -1
+	latest.compatibility.strict = true
+	max.schemas.per.subject = 1000
+	normalize.schemas = false
+	proxy.host = 
+	proxy.port = -1
+	rule.actions = []
+	rule.executors = []
+	rule.service.loader.enable = true
+	schema.format = null
+	schema.reflection = false
+	schema.registry.basic.auth.user.info = [hidden]
+	schema.registry.ssl.cipher.suites = null
+	schema.registry.ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	schema.registry.ssl.endpoint.identification.algorithm = https
+	schema.registry.ssl.engine.factory.class = null
+	schema.registry.ssl.key.password = null
+	schema.registry.ssl.keymanager.algorithm = SunX509
+	schema.registry.ssl.keystore.certificate.chain = null
+	schema.registry.ssl.keystore.key = null
+	schema.registry.ssl.keystore.location = null
+	schema.registry.ssl.keystore.password = null
+	schema.registry.ssl.keystore.type = JKS
+	schema.registry.ssl.protocol = TLSv1.3
+	schema.registry.ssl.provider = null
+	schema.registry.ssl.secure.random.implementation = null
+	schema.registry.ssl.trustmanager.algorithm = PKIX
+	schema.registry.ssl.truststore.certificates = null
+	schema.registry.ssl.truststore.location = null
+	schema.registry.ssl.truststore.password = null
+	schema.registry.ssl.truststore.type = JKS
+	schema.registry.url = [http://localhost:8081]
+	specific.avro.key.type = null
+	specific.avro.reader = true
+	specific.avro.value.type = null
+	use.latest.version = false
+	use.latest.with.metadata = null
+	use.schema.id = -1
+	value.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+
+2025-09-18 12:02:49.432 [INFO ] [main   ] o.a.k.clients.consumer.ConsumerConfig    : These configurations '[schema.registry.url, specific.avro.reader]' were supplied but are not used yet.
+2025-09-18 12:02:49.434 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2025-09-18 12:02:49.434 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2025-09-18 12:02:49.434 [INFO ] [main   ] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1758177169432
+2025-09-18 12:02:49.437 [INFO ] [main   ] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Subscribed to topic(s): order_created_topic
+2025-09-18 12:02:49.453 [INFO ] [main   ] c.r.E.EventHandlingApplication           : Started EventHandlingApplication in 7.588 seconds (process running for 8.778)
+2025-09-18 12:02:49.876 [INFO ] [0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Cluster ID: bHb1r4KoTpisqVQ8T8nEJQ
+2025-09-18 12:02:49.877 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2025-09-18 12:02:49.881 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 12:02:49.902 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: need to re-join with the given member-id: consumer-payment-service-group-1-e3eb5e13-3833-4af5-b159-79be8b3e1649
+2025-09-18 12:02:49.903 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] (Re-)joining group
+2025-09-18 12:02:49.908 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-payment-service-group-1-e3eb5e13-3833-4af5-b159-79be8b3e1649', protocol='range'}
+2025-09-18 12:02:49.919 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Finished assignment for group at generation 1: {consumer-payment-service-group-1-e3eb5e13-3833-4af5-b159-79be8b3e1649=Assignment(partitions=[order_created_topic-0])}
+2025-09-18 12:02:49.928 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-payment-service-group-1-e3eb5e13-3833-4af5-b159-79be8b3e1649', protocol='range'}
+2025-09-18 12:02:49.929 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Notifying assignor about the new Assignment(partitions=[order_created_topic-0])
+2025-09-18 12:02:49.932 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Adding newly assigned partitions: order_created_topic-0
+2025-09-18 12:02:49.939 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Found no committed offset for partition order_created_topic-0
+2025-09-18 12:02:49.954 [INFO ] [0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting offset for partition order_created_topic-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}.
+2025-09-18 12:02:49.955 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions assigned: [order_created_topic-0]
+2025-09-18 12:03:16.807 [INFO ] [-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-18 12:03:16.807 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-18 12:03:16.809 [INFO ] [-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-09-18 12:03:42.284 [INFO ] [-exec-3] c.r.E.k.p.OrderEventProducerService      : Controller is producing Avro event for orderId: ORD1234
+2025-09-18 12:03:42.300 [INFO ] [-exec-3] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = EventHandling-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class io.confluent.kafka.serializers.KafkaAvroSerializer
+
+2025-09-18 12:03:42.301 [INFO ] [-exec-3] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 12:03:42.306 [INFO ] [-exec-3] i.c.k.s.KafkaAvroSerializerConfig        : KafkaAvroSerializerConfig values: 
+	auto.register.schemas = true
+	avro.reflection.allow.null = false
+	avro.remove.java.properties = false
+	avro.use.logical.type.converters = false
+	basic.auth.credentials.source = URL
+	basic.auth.user.info = [hidden]
+	bearer.auth.cache.expiry.buffer.seconds = 300
+	bearer.auth.client.id = null
+	bearer.auth.client.secret = null
+	bearer.auth.credentials.source = STATIC_TOKEN
+	bearer.auth.custom.provider.class = null
+	bearer.auth.identity.pool.id = null
+	bearer.auth.issuer.endpoint.url = null
+	bearer.auth.logical.cluster = null
+	bearer.auth.scope = null
+	bearer.auth.scope.claim.name = scope
+	bearer.auth.sub.claim.name = sub
+	bearer.auth.token = [hidden]
+	context.name.strategy = class io.confluent.kafka.serializers.context.NullContextNameStrategy
+	http.connect.timeout.ms = 60000
+	http.read.timeout.ms = 60000
+	id.compatibility.strict = true
+	key.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+	latest.cache.size = 1000
+	latest.cache.ttl.sec = -1
+	latest.compatibility.strict = true
+	max.schemas.per.subject = 1000
+	normalize.schemas = false
+	proxy.host = 
+	proxy.port = -1
+	rule.actions = []
+	rule.executors = []
+	rule.service.loader.enable = true
+	schema.format = null
+	schema.reflection = false
+	schema.registry.basic.auth.user.info = [hidden]
+	schema.registry.ssl.cipher.suites = null
+	schema.registry.ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	schema.registry.ssl.endpoint.identification.algorithm = https
+	schema.registry.ssl.engine.factory.class = null
+	schema.registry.ssl.key.password = null
+	schema.registry.ssl.keymanager.algorithm = SunX509
+	schema.registry.ssl.keystore.certificate.chain = null
+	schema.registry.ssl.keystore.key = null
+	schema.registry.ssl.keystore.location = null
+	schema.registry.ssl.keystore.password = null
+	schema.registry.ssl.keystore.type = JKS
+	schema.registry.ssl.protocol = TLSv1.3
+	schema.registry.ssl.provider = null
+	schema.registry.ssl.secure.random.implementation = null
+	schema.registry.ssl.trustmanager.algorithm = PKIX
+	schema.registry.ssl.truststore.certificates = null
+	schema.registry.ssl.truststore.location = null
+	schema.registry.ssl.truststore.password = null
+	schema.registry.ssl.truststore.type = JKS
+	schema.registry.url = [http://localhost:8081]
+	use.latest.version = false
+	use.latest.with.metadata = null
+	use.schema.id = -1
+	value.subject.name.strategy = class io.confluent.kafka.serializers.subject.TopicNameStrategy
+
+2025-09-18 12:03:42.320 [INFO ] [-exec-3] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=EventHandling-producer-1] Instantiated an idempotent producer.
+2025-09-18 12:03:42.339 [INFO ] [-exec-3] o.a.k.clients.producer.ProducerConfig    : These configurations '[schema.registry.url]' were supplied but are not used yet.
+2025-09-18 12:03:42.340 [INFO ] [-exec-3] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 3.9.1
+2025-09-18 12:03:42.340 [INFO ] [-exec-3] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: f745dfdcee2b9851
+2025-09-18 12:03:42.341 [INFO ] [-exec-3] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1758177222340
+2025-09-18 12:03:42.351 [INFO ] [ducer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=EventHandling-producer-1] Cluster ID: bHb1r4KoTpisqVQ8T8nEJQ
+2025-09-18 12:03:42.354 [INFO ] [ducer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=EventHandling-producer-1] ProducerId set to 1 with epoch 0
+2025-09-18 12:03:42.719 [INFO ] [0-0-C-1] c.r.E.k.consumer.OrderConsumerService    : Received OrderCreatedEvent for orderId: ORD1234
+2025-09-18 12:03:42.736 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD1234 (Attempt: 1)
+2025-09-18 12:03:42.736 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment successful for orderId: ORD1234 on attempt 1
+2025-09-18 12:03:42.788 [DEBUG] [0-0-C-1] org.hibernate.SQL                        : insert into payment_transactions (amount,gateway_payment_id,order_id,status,transaction_date) values (?,?,?,?,?)
+2025-09-18 12:03:42.854 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Saved successful transaction to PostgreSQL for orderId: ORD1234
+2025-09-18 12:03:43.051 [INFO ] [0-0-C-1] c.r.E.k.p.PaymentEventProducerService    : Sending PaymentProcessedEvent for orderId: ORD1234
+2025-09-18 12:03:43.052 [INFO ] [0-0-C-1] o.a.k.clients.producer.ProducerConfig    : ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [localhost:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = EventHandling-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.springframework.kafka.support.serializer.JsonSerializer
+
+2025-09-18 12:03:43.052 [INFO ] [0-0-C-1] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2025-09-18 12:03:43.056 [INFO ] [0-0-C-1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=EventHandling-producer-1] Instantiated an idempotent producer.
+2025-09-18 12:03:43.061 [INFO ] [0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : The mbean of App info: [kafka.producer], id: [EventHandling-producer-1] already exists, so skipping a new mbean creation.
+2025-09-18 12:03:43.101 [WARN ] [ducer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=EventHandling-producer-1] The metadata response from the cluster reported a recoverable issue with correlation id 2 : {payment_processed_topic=LEADER_NOT_AVAILABLE}
+2025-09-18 12:03:43.101 [INFO ] [ducer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=EventHandling-producer-1] Cluster ID: bHb1r4KoTpisqVQ8T8nEJQ
+2025-09-18 12:03:43.101 [INFO ] [ducer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=EventHandling-producer-1] ProducerId set to 2 with epoch 0
+2025-09-18 12:09:50.279 [INFO ] [-exec-6] c.r.E.k.p.OrderEventProducerService      : Controller is producing Avro event for orderId: ORD1234
+2025-09-18 12:09:50.298 [INFO ] [0-0-C-1] c.r.E.k.consumer.OrderConsumerService    : Received OrderCreatedEvent for orderId: ORD1234
+2025-09-18 12:09:50.298 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD1234 (Attempt: 1)
+2025-09-18 12:09:50.298 [WARN ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment failed for orderId: ORD1234 on attempt 1. Reason: Payment gateway timed out
+2025-09-18 12:09:51.305 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD1234 (Attempt: 2)
+2025-09-18 12:09:51.306 [WARN ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment failed for orderId: ORD1234 on attempt 2. Reason: Payment gateway timed out
+2025-09-18 12:09:53.318 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD1234 (Attempt: 3)
+2025-09-18 12:09:53.319 [WARN ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment failed for orderId: ORD1234 on attempt 3. Reason: Payment gateway timed out
+2025-09-18 12:09:53.323 [ERROR] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : FINAL FAILURE for orderId: ORD1234. All retry attempts exhausted.
+java.lang.IllegalStateException: Payment gateway timed out
+	at com.retry.EventHandling.service.payment.PaymentProcessingService.processPayment(PaymentProcessingService.java:58)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.retry.interceptor.RetryOperationsInterceptor$1.doWithRetry(RetryOperationsInterceptor.java:114)
+	at org.springframework.retry.support.RetryTemplate.doExecute(RetryTemplate.java:357)
+	at org.springframework.retry.support.RetryTemplate.execute(RetryTemplate.java:246)
+	at org.springframework.retry.interceptor.RetryOperationsInterceptor.invoke(RetryOperationsInterceptor.java:135)
+	at org.springframework.retry.annotation.AnnotationAwareRetryOperationsInterceptor.invoke(AnnotationAwareRetryOperationsInterceptor.java:162)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.retry.EventHandling.service.payment.PaymentProcessingService$$SpringCGLIB$$0.processPayment(<generated>)
+	at com.retry.EventHandling.kafka.consumer.OrderConsumerService.consumeOrderCreatedEvent(OrderConsumerService.java:24)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.messaging.handler.invocation.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:169)
+	at org.springframework.kafka.listener.adapter.KotlinAwareInvocableHandlerMethod.doInvoke(KotlinAwareInvocableHandlerMethod.java:45)
+	at org.springframework.messaging.handler.invocation.InvocableHandlerMethod.invoke(InvocableHandlerMethod.java:119)
+	at org.springframework.kafka.listener.adapter.HandlerAdapter.invoke(HandlerAdapter.java:78)
+	at org.springframework.kafka.listener.adapter.MessagingMessageListenerAdapter.invokeHandler(MessagingMessageListenerAdapter.java:475)
+	at org.springframework.kafka.listener.adapter.MessagingMessageListenerAdapter.invoke(MessagingMessageListenerAdapter.java:421)
+	at org.springframework.kafka.listener.adapter.RecordMessagingMessageListenerAdapter.onMessage(RecordMessagingMessageListenerAdapter.java:85)
+	at org.springframework.kafka.listener.adapter.RecordMessagingMessageListenerAdapter.onMessage(RecordMessagingMessageListenerAdapter.java:50)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.doInvokeOnMessage(KafkaMessageListenerContainer.java:2887)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.invokeOnMessage(KafkaMessageListenerContainer.java:2865)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.doInvokeRecordListener(KafkaMessageListenerContainer.java:2777)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.doInvokeWithRecords(KafkaMessageListenerContainer.java:2614)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.invokeRecordListener(KafkaMessageListenerContainer.java:2503)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.invokeListener(KafkaMessageListenerContainer.java:2152)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.invokeIfHaveRecords(KafkaMessageListenerContainer.java:1528)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.pollAndInvoke(KafkaMessageListenerContainer.java:1466)
+	at org.springframework.kafka.listener.KafkaMessageListenerContainer$ListenerConsumer.run(KafkaMessageListenerContainer.java:1335)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncRun.run(CompletableFuture.java:1804)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-09-18 12:09:53.334 [DEBUG] [0-0-C-1] org.hibernate.SQL                        : insert into payment_transactions (amount,gateway_payment_id,order_id,status,transaction_date) values (?,?,?,?,?)
+2025-09-18 12:09:53.341 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Saved final failed transaction to PostgreSQL for orderId: ORD1234
+2025-09-18 12:09:53.345 [INFO ] [0-0-C-1] c.r.E.k.p.PaymentEventProducerService    : Sending PaymentFailedEvent for orderId: ORD1234
+2025-09-18 12:09:53.373 [WARN ] [ducer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=EventHandling-producer-1] The metadata response from the cluster reported a recoverable issue with correlation id 11 : {payment_failed_topic=LEADER_NOT_AVAILABLE}
+2025-09-18 12:11:02.596 [INFO ] [-exec-9] c.r.E.k.p.OrderEventProducerService      : Controller is producing Avro event for orderId: ORD12345
+2025-09-18 12:11:02.608 [INFO ] [0-0-C-1] c.r.E.k.consumer.OrderConsumerService    : Received OrderCreatedEvent for orderId: ORD12345
+2025-09-18 12:11:02.608 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD12345 (Attempt: 1)
+2025-09-18 12:11:02.608 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment successful for orderId: ORD12345 on attempt 1
+2025-09-18 12:11:02.611 [DEBUG] [0-0-C-1] org.hibernate.SQL                        : insert into payment_transactions (amount,gateway_payment_id,order_id,status,transaction_date) values (?,?,?,?,?)
+2025-09-18 12:11:02.621 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Saved successful transaction to PostgreSQL for orderId: ORD12345
+2025-09-18 12:11:02.626 [INFO ] [0-0-C-1] c.r.E.k.p.PaymentEventProducerService    : Sending PaymentProcessedEvent for orderId: ORD12345
+2025-09-18 12:12:25.573 [INFO ] [-exec-1] c.r.E.k.p.OrderEventProducerService      : Controller is producing Avro event for orderId: ORD123456
+2025-09-18 12:12:25.581 [INFO ] [0-0-C-1] c.r.E.k.consumer.OrderConsumerService    : Received OrderCreatedEvent for orderId: ORD123456
+2025-09-18 12:12:25.581 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD123456 (Attempt: 1)
+2025-09-18 12:12:25.582 [WARN ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment failed for orderId: ORD123456 on attempt 1. Reason: Payment gateway timed out
+2025-09-18 12:12:26.596 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD123456 (Attempt: 2)
+2025-09-18 12:12:26.597 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment successful for orderId: ORD123456 on attempt 2
+2025-09-18 12:12:26.601 [DEBUG] [0-0-C-1] org.hibernate.SQL                        : insert into payment_transactions (amount,gateway_payment_id,order_id,status,transaction_date) values (?,?,?,?,?)
+2025-09-18 12:12:26.615 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Saved successful transaction to PostgreSQL for orderId: ORD123456
+2025-09-18 12:12:26.621 [INFO ] [0-0-C-1] c.r.E.k.p.PaymentEventProducerService    : Sending PaymentProcessedEvent for orderId: ORD123456
+2025-09-18 12:14:55.754 [INFO ] [-exec-4] c.r.E.k.p.OrderEventProducerService      : Controller is producing Avro event for orderId: ORD01
+2025-09-18 12:14:55.762 [INFO ] [0-0-C-1] c.r.E.k.consumer.OrderConsumerService    : Received OrderCreatedEvent for orderId: ORD01
+2025-09-18 12:14:55.762 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD01 (Attempt: 1)
+2025-09-18 12:14:55.762 [WARN ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment failed for orderId: ORD01 on attempt 1. Reason: Payment gateway timed out
+2025-09-18 12:14:56.775 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Processing payment for orderId: ORD01 (Attempt: 2)
+2025-09-18 12:14:56.775 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Payment successful for orderId: ORD01 on attempt 2
+2025-09-18 12:14:56.777 [DEBUG] [0-0-C-1] org.hibernate.SQL                        : insert into payment_transactions (amount,gateway_payment_id,order_id,status,transaction_date) values (?,?,?,?,?)
+2025-09-18 12:14:56.787 [INFO ] [0-0-C-1] c.r.E.s.p.PaymentProcessingService       : Saved successful transaction to PostgreSQL for orderId: ORD01
+2025-09-18 12:14:56.790 [INFO ] [0-0-C-1] c.r.E.k.p.PaymentEventProducerService    : Sending PaymentProcessedEvent for orderId: ORD01
+2025-09-18 12:26:30.815 [INFO ] [7.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2025-09-18 12:26:30.821 [INFO ] [0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Revoke previously assigned partitions order_created_topic-0
+2025-09-18 12:26:30.823 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: partitions revoked: [order_created_topic-0]
+2025-09-18 12:26:30.824 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Member consumer-payment-service-group-1-e3eb5e13-3833-4af5-b159-79be8b3e1649 sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
+2025-09-18 12:26:30.825 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 12:26:30.826 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 12:26:30.826 [INFO ] [0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Unsubscribed all topics or patterns and assigned partitions
+2025-09-18 12:26:30.828 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2025-09-18 12:26:30.828 [INFO ] [0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-payment-service-group-1, groupId=payment-service-group] Request joining group due to: consumer pro-actively leaving the group
+2025-09-18 12:26:31.051 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 12:26:31.051 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 12:26:31.052 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 12:26:31.052 [INFO ] [0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 12:26:31.060 [INFO ] [0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-payment-service-group-1 unregistered
+2025-09-18 12:26:31.061 [INFO ] [0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : payment-service-group: Consumer stopped
+2025-09-18 12:26:31.064 [INFO ] [7.0.0.1] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-09-18 12:26:31.199 [INFO ] [hutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-09-18 12:26:31.204 [INFO ] [7.0.0.1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=EventHandling-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-09-18 12:26:31.210 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 12:26:31.210 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 12:26:31.211 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 12:26:31.211 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 12:26:31.212 [INFO ] [7.0.0.1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for EventHandling-producer-1 unregistered
+2025-09-18 12:26:31.213 [INFO ] [7.0.0.1] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=EventHandling-producer-1] Closing the Kafka producer with timeoutMillis = 30000 ms.
+2025-09-18 12:26:31.217 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2025-09-18 12:26:31.217 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2025-09-18 12:26:31.217 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2025-09-18 12:26:31.217 [INFO ] [7.0.0.1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2025-09-18 12:26:31.217 [INFO ] [7.0.0.1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.producer for EventHandling-producer-1 unregistered
+2025-09-18 12:26:31.231 [INFO ] [7.0.0.1] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-18 12:26:31.234 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-18 12:26:31.247 [INFO ] [7.0.0.1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

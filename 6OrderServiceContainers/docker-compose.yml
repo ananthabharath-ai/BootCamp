@@ -1,0 +1,23 @@
+services:
+  order-service:
+    image: order-service:latest
+    container_name: order-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8085:8085"
+    networks:
+      - resources_default
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres_payment_db:5432/paymentdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: bharath7151
+      SPRING_DATA_MONGODB_URI: mongodb://root:password@mongo_payment_db:27017/paymentdb?authSource=admin
+      SPRING_KAFKA_BOOTSTRAP-SERVERS: kafka:29092
+      SPRING_KAFKA_PROPERTIES_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+      SERVER_PORT: 8085
+
+networks:
+  resources_default:
+    external: true

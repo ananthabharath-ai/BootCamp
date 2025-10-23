@@ -1,0 +1,12 @@
+{
+  "namespace": "com.payment.model",
+  "type": "record",
+  "name": "PaymentProcessedEvent",
+  "fields": [
+    { "name": "orderId", "type": "string" },
+    { "name": "paymentId", "type": "string" },
+    { "name": "amount", "type": "double" },
+    { "name": "status", "type": "string", "default": "SUCCESS" },
+    { "name": "timestamp", "type": "long", "logicalType": "timestamp-millis" }
+  ]
+}

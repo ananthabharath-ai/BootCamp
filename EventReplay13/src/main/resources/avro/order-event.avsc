@@ -1,0 +1,13 @@
+{
+  "namespace": "com.outbox.model",
+  "type": "record",
+  "name": "OrderEvent",
+  "fields": [
+    { "name": "eventId", "type": "string" },
+    { "name": "orderId", "type": "string" },
+    { "name": "eventType", "type": "string" },
+    { "name": "description", "type": "string" },
+    { "name": "timestamp", "type": "string" },
+    {"name": "replay","type": ["boolean", "null"],"default": false}
+  ]
+}

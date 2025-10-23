@@ -1,0 +1,32 @@
+{
+  "namespace": "com.payment.model",
+  "type": "record",
+  "name": "OrderCreatedEvent",
+  "fields": [
+    {
+      "name": "orderId",
+      "type": "string"
+    },
+    {
+      "name": "customerId",
+      "type": "string"
+    },
+    {
+      "name": "orderDate",
+      "type": "string"
+    },
+    {
+      "name": "totalAmount",
+      "type": "double"
+    },
+    {
+    "name":"address",
+    "type":"string"
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "default": "CREATED"
+    }
+  ]
+}

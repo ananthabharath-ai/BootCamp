@@ -1,0 +1,50 @@
++----------------+          Kafka Event: OrderCreatedEvent          +----------------+
+|  Order Service | -----------------------------------------------> | Payment Service|
+|----------------|                                              |----------------|
+| - Stores order |                                              | - Processes    |
+|   metadata     |                                              |   payment      |
+| - Sends items  |                                              | - Emits        |
+|   in event     |                                              |   PaymentCompletedEvent 
++----------------+                                              |   or PaymentFailedEvent
+                                                                 +----------------+
+                                                                        |
+                                                                        |
+                                                        Kafka Event: PaymentCompletedEvent (with items)
+                                                                        |
+                                                                        v
+                                                                 +----------------+
+                                                                 | Inventory      |
+                                                                 | Service        |
+                                                                 |----------------|
+                                                                 | - Reserves     |
+                                                                 |   items        |
+                                                                 | - Emits        |
+                                                                 |   InventoryReservedEvent or InventoryReservationFailedEvent
+                                                                 +----------------+
+                                                                        |
+                                                                        |
+                                                        Kafka Event: InventoryReservedEvent
+                                                                        |
+                                                                        v
+                                                                 +----------------+
+                                                                 | Shipping       |
+                                                                 | Service        |
+                                                                 |----------------|
+                                                                 | - Schedules    |
+                                                                 |   shipment     |
+                                                                 +----------------+
+
+MongoDB (Order Saga):
+--------------------
+- Tracks the state of each order (ORDER_CREATED, PAYMENT_COMPLETED, INVENTORY_RESERVED, SHIPMENT_SCHEDULED)
+- Document example:
+{
+  "_id": 1,
+  "orderId": 1,
+  "status": "ORDER_CREATED",
+  "lastUpdated": "2025-10-09T12:18:00.123Z"
+}
+
+Legend:
+- Each arrow represents an event published to Kafka
+- Items only travel through events; they are not persisted in Order Service

@@ -1,9 +1,6 @@
 package com.springboot.first.SpringBootKickoff.controllers;
 
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,7 +36,7 @@ public class UserController {
 	}
 	
 	@GetMapping("byEmail/{email}")
-	public ResponseEntity<?>getUserById(@PathVariable String email){
+	public ResponseEntity<?>getUserByEmail(@PathVariable String email){
 		return userService.getByEmail(email);
 	}
 	
